@@ -57,7 +57,7 @@ Assignment, Submission, Grade
 
 **ERD Diagram:**
 
-![](C:\Web Application Development\Assignment 0\images/media/image1.jpg){width="6.5in"
+![](images/media/image1.jpg){width="6.5in"
 height="5.0in"}
 
 **Entity Attributes:**
@@ -83,22 +83,22 @@ WireFrame:
 
 HomePage:
 
-![](C:\Web Application Development\Assignment 0\images/media/image2.png){width="6.5in"
+![](images/media/image2.png){width="6.5in"
 height="3.120138888888889in"}
 
 My Courses Page:
 
-![](C:\Web Application Development\Assignment 0\images/media/image3.png){width="6.5in"
+![](images/media/image3.png){width="6.5in"
 height="3.69375in"}
 
 Create New Course Page:
 
-![](C:\Web Application Development\Assignment 0\images/media/image4.png){width="6.5in"
+![](images/media/image4.png){width="6.5in"
 height="3.870833333333333in"}
 
 Login Page:
 
-![](C:\Web Application Development\Assignment 0\images/media/image5.png){width="6.5in"
+![](images/media/image5.png){width="6.5in"
 height="2.879166666666667in"}
 
 ### 
