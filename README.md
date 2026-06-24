@@ -50,6 +50,16 @@ views offer searchable, organized tables for courses, assignments, and
 grades, while create new courses allow instructors to easily build new
 courses or assignments through clean, guided input fields.
 
+## How to Run This Spring Boot Project
+
+To run this Spring Boot application locally, ensure you have Java 17 or higher, Maven, and IntelliJ IDEA Community Edition installed. You may clone the repository using Git or download it as a ZIP from GitHub. After obtaining the project, open IntelliJ, go to File → Open, and select the project folder. IntelliJ will automatically import the Maven configuration and download all required dependencies; wait for indexing to complete before continuing.
+
+Once the project is open, you can run the application in two ways. The first is through IntelliJ: navigate to the main class located in `src/main/java/.../Application.java` (or whichever class contains the `main()` method annotated with `@SpringBootApplication`) and click the green Run arrow beside the method. IntelliJ will start the embedded Spring Boot server automatically. The second option is to run the project from the terminal: open a terminal inside the project directory and execute `mvn spring-boot:run`. Maven will build the project and start the application.
+
+When the server is running, open your browser and go to `http://localhost:8080` to access the application. If your project includes additional endpoints, features, or a login page (for example, if Spring Security is enabled), they will be available from this base URL. To stop the application, click the red Stop button in IntelliJ or press `Ctrl + C` in the terminal.
+
+Before running the project, ensure any required configuration—such as database settings in `application.properties` or `application.yml`—is correctly set up. If the project uses an in‑memory database like H2, no additional setup is required. If it uses MySQL or PostgreSQL, ensure the database is running and credentials match your configuration. Once everything is set, the application will run smoothly using either IntelliJ or the command line.
+
 Domain Model:
 
 **Entities:** Instructor, Course, Assignment, Student, Enrollment,
@@ -57,8 +67,7 @@ Assignment, Submission, Grade
 
 **ERD Diagram:**
 
-![](images/media/image1.jpg){width="6.5in"
-height="5.0in"}
+![](images/media/image1.jpg)
 
 **Entity Attributes:**
 
@@ -83,22 +92,17 @@ WireFrame:
 
 HomePage:
 
-![](images/media/image2.png){width="6.5in"
-height="3.120138888888889in"}
+![](images/media/image2.png)
 
 My Courses Page:
 
-![](images/media/image3.png){width="6.5in"
-height="3.69375in"}
+![](images/media/image3.png)
 
 Create New Course Page:
 
-![](images/media/image4.png){width="6.5in"
-height="3.870833333333333in"}
+![](images/media/image4.png)
 
 Login Page:
 
-![](images/media/image5.png){width="6.5in"
-height="2.879166666666667in"}
-
+![](images/media/image5.png)
 ### 
