@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1 th:text="${course.title}">Course Title</h1>
+
+    <p>
+        <strong>Category:</strong> <span th:text="${course.category}"></span><br>
+        <strong>Level:</strong> <span th:text="${course.level}"></span><br>
+        <strong>Duration:</strong> <span th:text="${course.durationHours}"></span> hours<br>
+        <strong>Instructor:</strong> <span th:text="${course.instructorName}"></span><br>
+        <strong>Created At:</strong>
+        <span th:text="${#temporals.format(course.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+    </p>
+
+    <a class="btn btn-outline-primary" th:href="@{/courses}">Back to Courses</a>
+
+</div>
+
+</html>
