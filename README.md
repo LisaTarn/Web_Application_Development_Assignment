@@ -2,20 +2,10 @@
 
 ## Assignment 0
 
-## Group Name: CodeCrafters
-
-## Developers:
-
-Kirandeep Kaur: A Computer Programming student passionate about software
-development, web technologies, and continuously learning new technical
-skills.
+## Developer:
 
 Lisa Tarnow: Computer Programming student at Humber who used to manage
 fitness programs---now I just lift code instead of weights.
-
-Maheen Khan: An aspiring software and data professional currently
-studying Computer Science, with an interest in programming, analytics,
-and continuous learning
 
 ## Category: 
 
