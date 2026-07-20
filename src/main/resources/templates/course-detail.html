@@ -6,7 +6,7 @@
 
     <h1 th:text="${course.title}">Course Title</h1>
 
-    <p>
+    <p class="mb-4">
         <strong>Category:</strong> <span th:text="${course.category}"></span><br>
         <strong>Level:</strong> <span th:text="${course.level}"></span><br>
         <strong>Duration:</strong> <span th:text="${course.durationHours}"></span> hours<br>
@@ -14,6 +14,74 @@
         <strong>Created At:</strong>
         <span th:text="${#temporals.format(course.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
     </p>
+
+    <!-- Assignment Actions -->
+    <div class="mb-3 d-flex gap-2">
+        <a class="btn btn-primary"
+           th:href="@{'/courses/' + ${course.id} + '/assignments'}">
+            View Assignments
+        </a>
+
+        <a class="btn btn-success"
+           th:href="@{'/courses/' + ${course.id} + '/assignments/new'}">
+            Add Assignment
+        </a>
+    </div>
+
+    <!-- Assignment Count -->
+    <div class="mb-3">
+        <h4>
+            Assignments:
+            <span th:text="${assignments.size()}">0</span>
+        </h4>
+    </div>
+
+    <!-- Collapsible Assignment Preview -->
+    <div class="accordion mb-4" id="assignmentAccordion">
+
+        <div th:each="assignment, iterStat : ${assignments}" class="accordion-item">
+
+            <!-- Header -->
+            <h2 class="accordion-header"
+                th:attr="id='heading' + ${iterStat.index}">
+                <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        th:attr="data-bs-target='#collapse' + ${iterStat.index},
+                                 aria-controls='collapse' + ${iterStat.index}"
+                        aria-expanded="false">
+                    <span th:text="${assignment.title}">Assignment Title</span>
+                </button>
+            </h2>
+
+            <!-- Collapsible Body -->
+            <div class="accordion-collapse collapse"
+                 th:attr="id='collapse' + ${iterStat.index},
+                          aria-labelledby='heading' + ${iterStat.index}"
+                 data-bs-parent="#assignmentAccordion">
+
+                <div class="accordion-body">
+                    <p><strong>Due Date:</strong>
+                        <span th:text="${assignment.dueDate}"></span>
+                    </p>
+
+                    <p><strong>Max Points:</strong>
+                        <span th:text="${assignment.maxPoints}"></span>
+                    </p>
+
+                    <p><strong>Instructions:</strong></p>
+                    <p th:text="${assignment.instructions}"></p>
+
+                    <a class="btn btn-outline-primary"
+                       th:href="@{'/assignments/' + ${assignment.id}}">
+                        View Assignment
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 
     <a class="btn btn-outline-primary" th:href="@{/courses}">Back to Courses</a>
 

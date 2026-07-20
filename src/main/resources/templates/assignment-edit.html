@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1>Edit Assignment</h1>
+
+    <form th:action="@{'/assignments/' + ${assignment.id} + '/edit'}"
+          th:object="${assignment}" method="post">
+
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" class="form-control" th:field="*{title}">
+        </div>
+
+        <div class="mb-3">
+            <label>Instructions</label>
+            <textarea class="form-control" th:field="*{instructions}" rows="5"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Due Date</label>
+            <input type="date" class="form-control" th:field="*{dueDate}">
+        </div>
+
+        <div class="mb-3">
+            <label>Max Points</label>
+            <input type="number" class="form-control" th:field="*{maxPoints}">
+        </div>
+
+        <button class="btn btn-primary">Save Changes</button>
+
+        <a class="btn btn-outline-secondary"
+           th:href="@{'/assignments/' + ${assignment.id}}">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+</html>

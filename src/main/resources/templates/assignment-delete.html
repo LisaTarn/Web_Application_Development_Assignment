@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1>Delete Assignment</h1>
+
+    <p>Are you sure you want to delete this assignment?</p>
+
+    <p><strong th:text="${assignment.title}">Assignment Title</strong></p>
+
+    <form th:action="@{'/assignments/' + ${assignment.id} + '/delete'}" method="post">
+        <button class="btn btn-danger">Yes, Delete</button>
+        <a class="btn btn-outline-secondary"
+           th:href="@{'/assignments/' + ${assignment.id}}">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+</html>

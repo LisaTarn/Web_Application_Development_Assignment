@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1 th:text="${assignment.title}">Assignment Title</h1>
+
+    <p>
+        <strong>Course:</strong> <span th:text="${assignment.course.title}"></span><br>
+        <strong>Due Date:</strong> <span th:text="${assignment.dueDate}"></span><br>
+        <strong>Max Points:</strong> <span th:text="${assignment.maxPoints}"></span><br>
+    </p>
+
+    <h4>Instructions</h4>
+    <p th:text="${assignment.instructions}"></p>
+
+    <div class="mt-3 d-flex gap-2">
+        <a class="btn btn-success"
+           th:href="@{'/assignments/' + ${assignment.id} + '/submit'}">
+            Submit Assignment
+        </a>
+
+        <a class="btn btn-warning"
+           th:href="@{'/assignments/' + ${assignment.id} + '/edit'}">
+            Edit Assignment
+        </a>
+
+        <a class="btn btn-danger"
+           th:href="@{'/assignments/' + ${assignment.id} + '/delete'}">
+            Delete Assignment
+        </a>
+
+        <a class="btn btn-primary"
+           th:href="@{'/assignments/' + ${assignment.id} + '/grade'}">
+            Grade Submissions
+        </a>
+    </div>
+
+    <a class="btn btn-outline-primary mt-3"
+       th:href="@{'/courses/' + ${assignment.course.id} + '/assignments'}">
+        Back to Assignments
+    </a>
+
+</div>
+
+</html>

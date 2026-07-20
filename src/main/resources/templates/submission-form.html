@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1>Submit Assignment</h1>
+
+    <form th:action="@{'/assignments/' + ${assignment.id} + '/submit'}"
+          th:object="${submission}" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label>Your Response</label>
+            <textarea class="form-control" th:field="*{textResponse}" rows="6"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Upload File (optional)</label>
+            <input type="file" class="form-control" th:field="*{file}">
+        </div>
+
+        <button class="btn btn-success">Submit</button>
+
+        <a class="btn btn-outline-secondary"
+           th:href="@{'/assignments/' + ${assignment.id}}">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+</html>

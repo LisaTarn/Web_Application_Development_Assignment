@@ -1,6 +1,7 @@
 package com.example.Assignment0.controller;
 
 import com.example.Assignment0.model.Course;
+import com.example.Assignment0.service.AssignmentService;
 import com.example.Assignment0.repository.CourseRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,10 +15,13 @@ import org.springframework.web.bind.annotation.*;
 public class CourseController {
 
     private final CourseRepository courseRepository;
+    private final AssignmentService assignmentService;
 
     @Autowired
-    public CourseController(CourseRepository courseRepository) {
+    public CourseController(CourseRepository courseRepository,
+                            AssignmentService assignmentService) {
         this.courseRepository = courseRepository;
+        this.assignmentService = assignmentService;
     }
 
     // Home page
@@ -58,13 +62,17 @@ public class CourseController {
         return "redirect:/courses/" + saved.getId();
     }
 
-    // Show single course after creation
+    // Show single course + assignments
     @GetMapping("/courses/{id}")
     public String viewCourse(@PathVariable Long id, Model model) {
+
         Course course = courseRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid course ID: " + id));
+
         model.addAttribute("course", course);
+        model.addAttribute("assignments", assignmentService.getAssignmentsForCourse(id));
         model.addAttribute("pageTitle", "Course Details");
+
         return "course-detail";
     }
 

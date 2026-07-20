@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout">
+
+<div th:fragment="content">
+
+    <h1>Assignments for <span th:text="${course.title}"></span></h1>
+
+    <a class="btn btn-success mb-3"
+       th:href="@{'/courses/' + ${course.id} + '/assignments/new'}">
+        Add Assignment
+    </a>
+
+    <ul class="list-group">
+        <li th:each="assignment : ${assignments}" class="list-group-item d-flex justify-content-between">
+            <span th:text="${assignment.title}"></span>
+
+            <a class="btn btn-primary btn-sm"
+               th:href="@{'/assignments/' + ${assignment.id}}">
+                View
+            </a>
+        </li>
+    </ul>
+
+    <a class="btn btn-outline-primary mt-3"
+       th:href="@{/courses}">
+        Back to Courses
+    </a>
+
+</div>
+
+</html>
