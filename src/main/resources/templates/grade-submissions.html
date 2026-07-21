@@ -26,17 +26,23 @@
                 </a>
             </div>
 
-            <form th:action="@{'/submissions/' + ${submission.id} + '/grade'}"
-                  th:object="${submission}" method="post" class="mt-3">
+            <!-- ⭐ FIXED FORM — no th:object, no th:field -->
+            <form th:action="@{'/assignments/submissions/' + ${submission.id} + '/grade'}"
+                  method="post" class="mt-3">
 
                 <div class="mb-3">
                     <label>Grade</label>
-                    <input type="number" class="form-control" th:field="*{grade}">
+                    <input type="number" class="form-control"
+                           name="grade"
+                           th:value="${submission.grade}">
                 </div>
 
                 <div class="mb-3">
                     <label>Feedback</label>
-                    <textarea class="form-control" th:field="*{feedback}" rows="3"></textarea>
+                    <textarea class="form-control"
+                              name="feedback"
+                              rows="3"
+                              th:text="${submission.feedback}"></textarea>
                 </div>
 
                 <button class="btn btn-primary">Save Grade</button>

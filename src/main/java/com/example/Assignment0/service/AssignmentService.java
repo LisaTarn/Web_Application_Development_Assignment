@@ -26,6 +26,9 @@ public class AssignmentService {
         this.submissionRepository = submissionRepository;
     }
 
+    // -----------------------------
+    // ASSIGNMENT OPERATIONS
+    // -----------------------------
 
     public List<Assignment> getAssignmentsForCourse(Long courseId) {
         return assignmentRepository.findByCourseId(courseId);
@@ -59,14 +62,31 @@ public class AssignmentService {
         assignmentRepository.deleteById(id);
     }
 
+    // -----------------------------
+    // SUBMISSION OPERATIONS
+    // -----------------------------
 
+    /**
+     * Creates a NEW submission safely.
+     * Prevents Hibernate stale-object merge errors by never reusing detached entities.
+     */
     public Submission createSubmission(Long assignmentId, Submission submission) {
-        Assignment assignment = getAssignment(assignmentId);
 
-        submission.setAssignment(assignment);
-        submission.setSubmittedAt(LocalDateTime.now());
+        Assignment assignment = assignmentRepository.findById(assignmentId)
+                .orElseThrow(() -> new RuntimeException("Assignment not found"));
 
-        return submissionRepository.save(submission);
+        // Always create a NEW Submission object
+        Submission newSubmission = new Submission();
+        newSubmission.setAssignment(assignment);
+
+        // ⭐ Hardcoded student name until authentication is added
+        newSubmission.setStudentName("Demo Student");
+
+        newSubmission.setTextResponse(submission.getTextResponse());
+        newSubmission.setFileUrl(submission.getFileUrl());
+        newSubmission.setSubmittedAt(LocalDateTime.now());
+
+        return submissionRepository.save(newSubmission);
     }
 
     public List<Submission> getSubmissionsForAssignment(Long assignmentId) {

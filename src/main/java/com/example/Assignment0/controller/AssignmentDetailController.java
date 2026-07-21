@@ -7,10 +7,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.Files;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -80,12 +82,21 @@ public class AssignmentDetailController {
         return "submission-form";
     }
 
-    // Student Submission Submit
+    // ⭐⭐⭐ FIXED — Student Submission Submit ⭐⭐⭐
     @PostMapping("/{id}/submit")
     public String submitAssignment(@PathVariable Long id,
-                                   @ModelAttribute Submission submission) {
+                                   @ModelAttribute Submission formSubmission) {
 
-        MultipartFile file = submission.getFile();
+        Assignment assignment = assignmentService.getAssignment(id);
+
+        // Create a NEW Submission (critical fix)
+        Submission submission = new Submission();
+        submission.setAssignment(assignment);
+        submission.setStudentName(formSubmission.getStudentName());
+        submission.setTextResponse(formSubmission.getTextResponse());
+        submission.setSubmittedAt(LocalDateTime.now());
+
+        MultipartFile file = formSubmission.getFile();
 
         if (file != null && !file.isEmpty()) {
             try {
@@ -103,11 +114,11 @@ public class AssignmentDetailController {
             }
         }
 
+        // Save the NEW submission
         assignmentService.createSubmission(id, submission);
 
         return "redirect:/assignments/" + id;
     }
-
 
     // Instructor Grading Page
     @GetMapping("/{id}/grade")
