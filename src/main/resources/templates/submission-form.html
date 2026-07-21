@@ -6,14 +6,27 @@
 
     <h1>Submit Assignment</h1>
 
+    <!-- Error Message -->
+    <div th:if="${error}" class="alert alert-danger">
+        <p th:text="${error}"></p>
+    </div>
+
     <form th:action="@{'/assignments/' + ${assignment.id} + '/submit'}"
           th:object="${submission}" method="post" enctype="multipart/form-data">
 
+        <!-- Student Name -->
+        <div class="mb-3">
+            <label>Student Name</label>
+            <input type="text" class="form-control" th:field="*{studentName}">
+        </div>
+
+        <!-- Text Response -->
         <div class="mb-3">
             <label>Your Response</label>
             <textarea class="form-control" th:field="*{textResponse}" rows="6"></textarea>
         </div>
 
+        <!-- File Upload -->
         <div class="mb-3">
             <label>Upload File (optional)</label>
             <input type="file" class="form-control" th:field="*{file}">
