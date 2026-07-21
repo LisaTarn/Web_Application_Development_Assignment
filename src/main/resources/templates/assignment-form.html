@@ -7,26 +7,49 @@
     <h1>Create Assignment</h1>
 
     <form th:action="@{'/courses/' + ${courseId} + '/assignments'}"
-          th:object="${assignment}" method="post">
+          th:object="${assignment}" method="post" novalidate>
 
+        <!-- TITLE -->
         <div class="mb-3">
             <label>Title</label>
-            <input class="form-control" th:field="*{title}">
+            <input class="form-control"
+                   th:field="*{title}"
+                   required minlength="3" maxlength="100">
+
+            <p th:if="${titleError}" th:text="${titleError}" class="text-danger"></p>
         </div>
 
+        <!-- INSTRUCTIONS -->
         <div class="mb-3">
             <label>Instructions</label>
-            <textarea class="form-control" th:field="*{instructions}" rows="5"></textarea>
+            <textarea class="form-control"
+                      th:field="*{instructions}"
+                      rows="5"
+                      required minlength="10"></textarea>
+
+            <p th:if="${instructionsError}" th:text="${instructionsError}" class="text-danger"></p>
         </div>
 
+        <!-- DUE DATE -->
         <div class="mb-3">
             <label>Due Date</label>
-            <input type="date" class="form-control" th:field="*{dueDate}">
+            <input type="date"
+                   class="form-control"
+                   th:field="*{dueDate}"
+                   required>
+
+            <p th:if="${dueDateError}" th:text="${dueDateError}" class="text-danger"></p>
         </div>
 
+        <!-- MAX POINTS -->
         <div class="mb-3">
             <label>Max Points</label>
-            <input type="number" class="form-control" th:field="*{maxPoints}">
+            <input type="number"
+                   class="form-control"
+                   th:field="*{maxPoints}"
+                   required min="1">
+
+            <p th:if="${maxPointsError}" th:text="${maxPointsError}" class="text-danger"></p>
         </div>
 
         <button class="btn btn-primary">Create</button>

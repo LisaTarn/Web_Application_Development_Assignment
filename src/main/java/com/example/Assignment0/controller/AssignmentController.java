@@ -7,6 +7,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+
 @Controller
 @RequestMapping("/courses/{courseId}/assignments")
 public class AssignmentController {
@@ -36,11 +38,49 @@ public class AssignmentController {
         return "assignment-form";
     }
 
-    // Handle create
+    // Handle create WITH PER-FIELD VALIDATION
     @PostMapping
     public String createAssignment(@PathVariable Long courseId,
-                                   @ModelAttribute Assignment assignment) {
+                                   @ModelAttribute Assignment assignment,
+                                   Model model) {
+
+        // TITLE
+        if (assignment.getTitle() == null || assignment.getTitle().trim().isEmpty()) {
+            model.addAttribute("titleError", "Title is required");
+            model.addAttribute("courseId", courseId);
+            return "assignment-form";
+        }
+
+        // INSTRUCTIONS
+        if (assignment.getInstructions() == null || assignment.getInstructions().trim().isEmpty()) {
+            model.addAttribute("instructionsError", "Instructions are required");
+            model.addAttribute("courseId", courseId);
+            return "assignment-form";
+        }
+
+        // DUE DATE
+        if (assignment.getDueDate() == null) {
+            model.addAttribute("dueDateError", "Due date is required");
+            model.addAttribute("courseId", courseId);
+            return "assignment-form";
+        }
+
+        if (assignment.getDueDate().isBefore(LocalDate.now())) {
+            model.addAttribute("dueDateError", "Due date must be in the future");
+            model.addAttribute("courseId", courseId);
+            return "assignment-form";
+        }
+
+        // MAX POINTS
+        if (assignment.getMaxPoints() == null || assignment.getMaxPoints() <= 0) {
+            model.addAttribute("maxPointsError", "Max points must be greater than 0");
+            model.addAttribute("courseId", courseId);
+            return "assignment-form";
+        }
+
+        // SAVE
         Assignment saved = assignmentService.createAssignment(courseId, assignment);
         return "redirect:/assignments/" + saved.getId();
     }
+
 }
