@@ -192,8 +192,8 @@ public class AssignmentDetailController {
     // Grade a Single Submission (with per-field validation)
     @PostMapping("/submissions/{submissionId}/grade")
     public String gradeSubmission(@PathVariable Long submissionId,
-                                  @RequestParam Integer grade,
-                                  @RequestParam String feedback,
+                                  @RequestParam(required = false) Integer grade,
+                                  @RequestParam(required = false) String feedback,
                                   Model model) {
 
         Submission submission = assignmentService.getSubmission(submissionId);
