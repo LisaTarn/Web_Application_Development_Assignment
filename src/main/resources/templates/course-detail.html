@@ -36,52 +36,38 @@
         </h4>
     </div>
 
-    <!-- Collapsible Assignment Preview -->
-    <div class="accordion mb-4" id="assignmentAccordion">
+    <!-- Assignment Table -->
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Due Date</th>
+            <th>Max Points</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
 
-        <div th:each="assignment, iterStat : ${assignments}" class="accordion-item">
+        <tbody>
+        <tr th:each="assignment, iterStat : ${assignments}">
+            <td th:text="${iterStat.index + 1}">1</td>
 
-            <!-- Header -->
-            <h2 class="accordion-header"
-                th:attr="id='heading' + ${iterStat.index}">
-                <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        th:attr="data-bs-target='#collapse' + ${iterStat.index},
-                                 aria-controls='collapse' + ${iterStat.index}"
-                        aria-expanded="false">
-                    <span th:text="${assignment.title}">Assignment Title</span>
-                </button>
-            </h2>
+            <td th:text="${assignment.title}">Assignment Title</td>
 
-            <!-- Collapsible Body -->
-            <div class="accordion-collapse collapse"
-                 th:attr="id='collapse' + ${iterStat.index},
-                          aria-labelledby='heading' + ${iterStat.index}"
-                 data-bs-parent="#assignmentAccordion">
+            <td th:text="${assignment.dueDate}">2026-07-30</td>
 
-                <div class="accordion-body">
-                    <p><strong>Due Date:</strong>
-                        <span th:text="${assignment.dueDate}"></span>
-                    </p>
+            <td th:text="${assignment.maxPoints}">100</td>
 
-                    <p><strong>Max Points:</strong>
-                        <span th:text="${assignment.maxPoints}"></span>
-                    </p>
+            <td>
+                <a class="btn btn-primary btn-sm"
+                   th:href="@{'/assignments/' + ${assignment.id}}">
+                    View
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 
-                    <p><strong>Instructions:</strong></p>
-                    <p th:text="${assignment.instructions}"></p>
-
-                    <a class="btn btn-outline-primary"
-                       th:href="@{'/assignments/' + ${assignment.id}}">
-                        View Assignment
-                    </a>
-                </div>
-
-            </div>
-        </div>
-
-    </div>
 
     <a class="btn btn-outline-primary" th:href="@{/courses}">Back to Courses</a>
 
